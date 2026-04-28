@@ -1,0 +1,11 @@
+# Ignore compiled Java classes
+bin/
+*.class
+
+# Ignore deprecated CSV data files
+data/
+
+# Eclipse specific files
+.settings/
+.classpath
+.project
