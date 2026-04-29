@@ -206,6 +206,7 @@ public class UserDashboard extends JPanel {
                     Storage.saveReports(mainFrame.getReportService().getAllReports());
                     Storage.saveUsers(mainFrame.getUsers());
                     pointsLabel.setText("Points: " + user.getPoints());
+<<<<<<< HEAD
                     
                     // Check if assigned (status would be ASSIGNED)
                     Report lastReport = mainFrame.getReportService().getAllReports().get(mainFrame.getReportService().getAllReports().size() - 1);
@@ -214,6 +215,9 @@ public class UserDashboard extends JPanel {
                     } else {
                         JOptionPane.showMessageDialog(this, "No worker is available and your report is submitted and assigned to a worker when available.\nReport ID: " + lastReport.getId() + " | You earned 10 points.", "Report Submitted", JOptionPane.INFORMATION_MESSAGE);
                     }
+=======
+                    JOptionPane.showMessageDialog(this, "Report Submitted! You earned 10 points.", "Success", JOptionPane.INFORMATION_MESSAGE);
+>>>>>>> branch 'master' of https://github.com/shubhampawal248/EnvironmentalReportingSystem
                     latField.setText(""); lonField.setText(""); descArea.setText("");
                 } else {
                     JOptionPane.showMessageDialog(this, "Submission failed.", "Error", JOptionPane.ERROR_MESSAGE);

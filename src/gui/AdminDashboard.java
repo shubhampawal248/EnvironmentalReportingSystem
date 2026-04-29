@@ -311,9 +311,13 @@ public class AdminDashboard extends JPanel {
             }
             mainFrame.getWorkers().add(new Worker(id, name, pass));
             Storage.saveWorkers(mainFrame.getWorkers());
+<<<<<<< HEAD
             mainFrame.getReportService().assignPendingReports();
             Storage.saveReports(mainFrame.getReportService().getAllReports());
             JOptionPane.showMessageDialog(this, "Worker added successfully! Pending reports assigned.");
+=======
+            JOptionPane.showMessageDialog(this, "Worker added successfully!");
+>>>>>>> branch 'master' of https://github.com/shubhampawal248/EnvironmentalReportingSystem
             idField.setText(""); nameField.setText(""); passField.setText("");
         });
         return panel;
