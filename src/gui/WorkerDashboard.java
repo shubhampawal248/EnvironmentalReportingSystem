@@ -48,7 +48,6 @@ public class WorkerDashboard extends JPanel {
 
         mainContent.add(UIUtils.createLabel("My Assigned Reports", UIUtils.FONT_SUBTITLE, UIUtils.PRIMARY_COLOR), BorderLayout.NORTH);
 
-<<<<<<< HEAD
         String[] cols = {"ID", "Category", "Status", "Date", "Coordinates", "Description"};
         model = UIUtils.createNonEditableModel(cols);
         table = new JTable(model);
@@ -107,65 +106,7 @@ public class WorkerDashboard extends JPanel {
         for (Report r : assigned) {
             String coords = "(" + r.getLat() + ", " + r.getLon() + ")";
             model.addRow(new Object[]{r.getId(), r.getCategory(), r.getStatus(), r.getDate(), coords, r.getDescription()});
-=======
-        String[] cols = {"ID", "Category", "Status", "Date", "Description"};
-        model = UIUtils.createNonEditableModel(cols);
-        table = new JTable(model);
-        table.setRowHeight(30);
-        mainContent.add(new JScrollPane(table), BorderLayout.CENTER);
 
-        // Action Buttons
-        JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        actionPanel.setBackground(UIUtils.BACKGROUND_COLOR);
-        
-        JButton startBtn = UIUtils.createButton("START WORK", UIUtils.PRIMARY_COLOR);
-        JButton resolveBtn = UIUtils.createButton("RESOLVE", UIUtils.SECONDARY_COLOR);
-        JButton suspiciousBtn = UIUtils.createButton("SUSPICIOUS", UIUtils.DANGER_COLOR);
-
-        actionPanel.add(startBtn);
-        actionPanel.add(resolveBtn);
-        actionPanel.add(suspiciousBtn);
-        mainContent.add(actionPanel, BorderLayout.SOUTH);
-
-        add(mainContent, BorderLayout.CENTER);
-
-        startBtn.addActionListener(e -> handleAction("start"));
-        resolveBtn.addActionListener(e -> handleAction("resolve"));
-        suspiciousBtn.addActionListener(e -> handleAction("suspicious"));
-
-        refreshTable();
-    }
-
-    private void handleAction(String action) {
-        int row = table.getSelectedRow();
-        if (row == -1) {
-            JOptionPane.showMessageDialog(this, "Please select a report first.", "Warning", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        String reportId = (String) model.getValueAt(row, 0);
-        if ("start".equals(action)) {
-            mainFrame.getReportService().workerStartWork(worker.getId(), reportId);
-        } else {
-            boolean suspicious = "suspicious".equals(action);
-            mainFrame.getReportService().workerMarkReport(worker.getId(), reportId, suspicious, 
-                    mainFrame.getUsers(), mainFrame.getWorkers());
-        }
-
-        Storage.saveReports(mainFrame.getReportService().getAllReports());
-        Storage.saveUsers(mainFrame.getUsers());
-        Storage.saveWorkers(mainFrame.getWorkers());
-        refreshTable();
-    }
-
-    private void refreshTable() {
-        model.setRowCount(0);
-        List<Report> assigned = mainFrame.getReportService().getAllReports().stream()
-                .filter(r -> worker.getId().equals(r.getAssignedWorkerId()))
-                .collect(Collectors.toList());
-        for (Report r : assigned) {
-            model.addRow(new Object[]{r.getId(), r.getCategory(), r.getStatus(), r.getDate(), r.getDescription()});
->>>>>>> branch 'master' of https://github.com/shubhampawal248/EnvironmentalReportingSystem
         }
     }
 

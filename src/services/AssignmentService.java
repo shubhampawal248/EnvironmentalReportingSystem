@@ -14,7 +14,6 @@ public class AssignmentService {
         this.workers = workers;
     }
 
-<<<<<<< HEAD
     public boolean assignReport(Report report) {
         if (workers.isEmpty()) return false;
 
@@ -83,65 +82,6 @@ public class AssignmentService {
             if (Report.PENDING.equals(r.getStatus()) && r.getAssignedWorkerId() == null) {
                 assignReport(r);
             }
-=======
-    public void assignReport(Report report) {
-        if (workers.isEmpty()) return;
-
-        // 1. Priority: Workers with 0 reports (assigned via Round Robin)
-        for (int i = 0; i < workers.size(); i++) {
-            int idx = (rrIndex + i) % workers.size();
-            Worker w = workers.get(idx);
-            if (w.getAssignedCount() == 0) {
-                assignToWorker(report, w);
-                rrIndex = (idx + 1) % workers.size();
-                return;
-            }
-        }
-
-        // 2. Priority: Worker whose LAST assigned report is within 5km
-        Worker closestUnder5km = null;
-        double minDistanceUnder5km = Double.MAX_VALUE;
-
-        for (Worker w : workers) {
-            Report lastReport = findLastReportForWorker(w.getId());
-            if (lastReport != null) {
-                double dist = reports.GeoUtils.haversineKm(report.getLat(), report.getLon(),
-                                                           lastReport.getLat(), lastReport.getLon());
-                if (dist < 5.0 && dist < minDistanceUnder5km) {
-                    minDistanceUnder5km = dist;
-                    closestUnder5km = w;
-                }
-            }
-        }
-
-        if (closestUnder5km != null) {
-            assignToWorker(report, closestUnder5km);
-            return;
-        }
-
-        // 3. Fallback: Worker whose LAST assigned report is closest overall
-        Worker overallClosest = null;
-        double minOverallDist = Double.MAX_VALUE;
-
-        for (Worker w : workers) {
-            Report lastReport = findLastReportForWorker(w.getId());
-            if (lastReport != null) {
-                double dist = reports.GeoUtils.haversineKm(report.getLat(), report.getLon(),
-                                                           lastReport.getLat(), lastReport.getLon());
-                if (dist < minOverallDist) {
-                    minOverallDist = dist;
-                    overallClosest = w;
-                }
-            }
-        }
-
-        if (overallClosest != null) {
-            assignToWorker(report, overallClosest);
-        } else {
-            // Ultimate fallback (shouldn't happen if everyone has reports)
-            assignToWorker(report, workers.get(rrIndex));
-            rrIndex = (rrIndex + 1) % workers.size();
->>>>>>> branch 'master' of https://github.com/shubhampawal248/EnvironmentalReportingSystem
         }
     }
 
